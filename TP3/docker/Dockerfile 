@@ -1,0 +1,8 @@
+FROM apache/airflow:2.7.0-python3.13
+
+USER root
+RUN pip install pymongo requests python-dotenv
+USER airflow
+
+COPY ../scripts /usr/local/airflow/scripts
+COPY ../dags /usr/local/airflow/dags

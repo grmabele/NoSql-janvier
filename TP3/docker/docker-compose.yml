@@ -1,0 +1,11 @@
+version: "3"
+services:
+  airflow:
+    build: ./docker
+    ports:
+      - "8080:8080"
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    volumes:
+      - ./dags:/usr/local/airflow/dags
+      - ./scripts:/usr/local/airflow/scripts
